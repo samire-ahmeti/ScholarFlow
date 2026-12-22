@@ -1,0 +1,54 @@
+@startuml
+left to right direction
+
+title Diagrami Use Case - ScholarFlow
+
+actor "Administratori" as Admin
+actor "Studenti" as Student
+actor "Anëtari i komisionit" as Committee
+
+rectangle ScholarFlow {
+
+    usecase "Kyçja në sistem" as UC01
+    usecase "Regjistrimi" as UC02
+    usecase "Menaxhimi i përdoruesve" as UC03
+    usecase "Menaxhimi i bursave" as UC04
+    usecase "Menaxhimi i kritereve" as UC05
+    usecase "Shikimi i bursave" as UC06
+    usecase "Aplikimi për bursë" as UC07
+    usecase "Ngarkimi i dokumenteve" as UC08
+    usecase "Shikimi i statusit" as UC09
+    usecase "Shqyrtimi i aplikimeve" as UC10
+    usecase "Vlerësimi sipas kritereve" as UC11
+    usecase "Llogaritja e pikëve" as UC12
+    usecase "Renditja e kandidatëve" as UC13
+    usecase "Publikimi i rezultateve" as UC14
+    usecase "Shikimi i rezultateve" as UC15
+    usecase "Statistikat dhe raportet" as UC16
+    usecase "Caktimi i shqyrtuesit" as UC17
+}
+
+Admin -- UC01
+Admin -- UC03
+Admin -- UC04
+Admin -- UC05
+Admin -- UC13
+Admin -- UC14
+Admin -- UC16
+Admin -- UC17
+
+Student -- UC01
+Student -- UC02
+Student -- UC06
+Student -- UC07
+Student -- UC08
+Student -- UC09
+Student -- UC15
+
+Committee -- UC01
+Committee -- UC10
+Committee -- UC11
+
+UC11 ..> UC12 : <<include>>
+
+@enduml
