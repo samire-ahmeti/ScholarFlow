@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sq"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>ScholarFlow</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<header>
+    <nav class="container">
+        <a class="brand" href="/">ScholarFlow</a>
+        <div class="nav-links">
+            <a href="/">Ballina</a>
+            <a href="#procesi">Si funksionon</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="container">
+            <p class="eyebrow">ScholarFlow</p>
+            <h1>Mundësi të reja për të ardhmen tënde.</h1>
+            <p>
+                Platformë për menaxhimin e bursave studentore,
+                aplikimeve dhe vlerësimin transparent.
+            </p>
+            <a class="button" href="#procesi">
+                Zbulo si funksionon
+            </a>
+        </div>
+    </section>
+
+    <section id="procesi" class="container section">
+        <h2>Si funksionon?</h2>
+
+        <div class="cards">
+            <article class="card">
+                <h3>Studentët</h3>
+                <p>
+                    Aplikojnë për bursa dhe përcjellin
+                    statusin e aplikimeve.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Administratori</h3>
+                <p>
+                    Menaxhon bursat, kriteret dhe
+                    publikimin e rezultateve.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Komisioni</h3>
+                <p>
+                    Shqyrton aplikimet dhe vlerëson
+                    kandidatët sipas kritereve.
+                </p>
+            </article>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        ScholarFlow &copy; 2026
+    </div>
+</footer>
+
+</body>
+</html>
