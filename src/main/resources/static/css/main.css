@@ -1,158 +1,58 @@
-:root {
-    --navy: #142d48;
-    --blue: #244e75;
-    --gold: #dfb760;
-    --background: #f4f7fa;
-    --text: #24364a;
+:root{--green:#103e35;--mint:#bfe7ce;--accent:#19765d;--line:#dce6df}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f0;color:var(--green);font:16px/1.6 system-ui,sans-serif}
+.wrap{width:min(1150px,89%);margin:auto}
+header,nav,.brand,.heading,footer .wrap,form{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header{padding:20px 0}
+.brand{gap:0;font:bold 27px Georgia;letter-spacing:-1px}
+.brand svg{margin-right:8px}
+.brand span,small,strong{color:var(--accent)}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font-weight:600}
+nav,button{font-size:14px}
+nav a:hover,.secondary:hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
+.hero{background:linear-gradient(90deg,#08382fee,#07342ac4 33%,transparent 75%),url('../images/campus.png') 65% 34%/cover;color:white;padding:clamp(74px,8vw,150px) 0 calc(65px + 6vw)}
+small{font:bold 12px system-ui;letter-spacing:.17em;text-transform:uppercase}
+.hero small,em{color:var(--mint)}
+h1,h2,h3{font:normal 44px/1.1 Georgia;letter-spacing:-.035em;margin:14px 0}
+h1{font-size:clamp(50px,6.2vw,96px)}
+.hero p{max-width:min(46%,480px);font-size:18px;margin:22px 0 32px}
+button{background:none;border:0}
+.button{display:inline-block;padding:15px 24px;border-radius:8px;color:white;background:var(--green);font-size:15px}
+.hero .button{color:var(--green);background:var(--mint)}
+.button:hover{background:var(--accent);color:white}
+.secondary{display:inline-block;margin:12px 0 0 22px}
+form{position:relative;margin:-46px auto 68px;background:white;box-shadow:0 12px 32px #103e3512;border-radius:16px;padding:20px 24px}
+label{font-weight:650}
+input,select{font:inherit;color:inherit;min-width:0;padding:10px;border:none;border-left:1px solid var(--line);background:white}
+input{flex:1}
+select{max-width:35%}
+#empty,article{padding:32px;background:white;border-radius:16px;border:1px solid var(--line)}
+article:not([data-id]){display:none}
+.cards,.steps,.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+article{overflow-wrap:anywhere}
+.tag{display:inline-block;padding:5px 12px;background:#e4f5e9;border-radius:16px;font-size:13px}
+strong{font-size:26px}
+h3{font-size:27px}
+#procesi{background:#e5efe6;margin-top:74px;padding:70px 0}
+.steps{margin-top:36px;gap:44px}
+.steps b{display:inline-block;background:var(--green);color:var(--mint);padding:14px;border-radius:50%;font:italic 22px Georgia}
+.info{padding:76px 0;grid-template-columns:2fr 3fr;gap:9%}
+details{border-bottom:1px solid #b6cfc1;padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+details p{white-space:pre-line}
+footer{background:var(--green);color:white;padding:32px 0;font-size:14px}
+:focus-visible{outline:3px solid #c89028;outline-offset:3px}
+@media(max-width:900px){
+form{flex-wrap:wrap;gap:8px}label{width:100%}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{background-position:57% center}.steps{gap:18px}
 }
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.6;
-}
-
-.container {
-    width: min(1120px, 90%);
-    margin: 0 auto;
-}
-
-header {
-    background: white;
-    border-bottom: 1px solid #e1e7ee;
-}
-
-nav {
-    min-height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.brand {
-    font-size: 25px;
-    font-weight: 750;
-    color: var(--navy);
-}
-
-nav a {
-    text-decoration: none;
-}
-
-.nav-links {
-    display: flex;
-    gap: 24px;
-}
-
-.nav-links a {
-    color: var(--text);
-    font-weight: 500;
-}
-
-.nav-links a:hover {
-    color: var(--blue);
-    text-decoration: underline;
-}
-
-.hero {
-    background: linear-gradient(120deg, var(--navy), var(--blue));
-    color: white;
-    padding: 90px 0;
-}
-
-.eyebrow {
-    color: var(--gold);
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.hero h1 {
-    font-size: clamp(34px, 5vw, 56px);
-    max-width: 750px;
-    line-height: 1.15;
-    margin: 16px 0;
-}
-
-.hero p:not(.eyebrow) {
-    max-width: 620px;
-    font-size: 18px;
-    color: #e1eaf3;
-}
-
-.button {
-    display: inline-block;
-    background: var(--gold);
-    color: var(--navy);
-    border-radius: 8px;
-    padding: 13px 25px;
-    text-decoration: none;
-    font-weight: 700;
-    margin-top: 18px;
-}
-
-.button:hover {
-    background: #f0ca7b;
-}
-
-.section {
-    padding-top: 45px;
-    padding-bottom: 60px;
-}
-
-.section h2 {
-    color: var(--navy);
-    font-size: 30px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
-.card {
-    background: white;
-    border: 1px solid #e1e7ee;
-    padding: 28px;
-    border-radius: 14px;
-    border-top: 4px solid var(--gold);
-    box-shadow: 0 6px 20px rgba(20, 45, 72, 0.05);
-}
-
-.card h3 {
-    margin: 0 0 12px;
-    color: var(--navy);
-}
-
-footer {
-    padding: 25px 0;
-    background: var(--navy);
-    color: white;
-}
-
-@media (max-width: 700px) {
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    nav {
-        flex-wrap: wrap;
-        padding: 16px 0;
-    }
-
-    .hero {
-        padding: 50px 0;
-    }
+@media(max-width:700px){
+header{flex-direction:column;gap:14px;padding:13px 0}nav{font-size:12px;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero{background:linear-gradient(0deg,#07382f 10%,#07382ff2 43%,#07382f05 87%),url('../images/campus.png') 82% top/auto 66% no-repeat,#07382f;padding:245px 0 86px}
+h1{font-size:clamp(39px,10vw,55px)}h2{font-size:33px}.hero p{max-width:100%;font-size:16px}
+.secondary{margin-left:8px;font-size:13px}.button{padding:13px 16px;font-size:14px}
+form{margin-bottom:44px;padding:16px}input{flex:1 0 100%;width:100%;border:1px solid var(--line);border-radius:6px}
+select{max-width:60%;flex:1;font-size:14px;padding:7px 2px}
+.cards,.steps,.info{grid-template-columns:minmax(0,1fr);gap:24px}
+.info,#procesi{padding:46px 0}.heading{gap:8px}#empty{padding:20px}
 }
