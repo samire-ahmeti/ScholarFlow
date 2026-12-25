@@ -1,78 +1,85 @@
-<!DOCTYPE html>
-<html lang="sq"
-      xmlns:th="http://www.thymeleaf.org">
+<!doctype html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>ScholarFlow</title>
-    <link rel="stylesheet" th:href="@{/css/main.css}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScholarFlow · Bursa studentore</title>
+<link rel="stylesheet" href="../static/css/main.css" th:href="@{/css/main.css}">
 </head>
-<body>
-
-<header>
-    <nav class="container">
-        <a class="brand" href="/">ScholarFlow</a>
-        <div class="nav-links">
-            <a href="/">Ballina</a>
-            <a href="#procesi">Si funksionon</a>
-        </div>
-    </nav>
+<body id="ballina">
+<header class="wrap">
+<a class="brand" href="#ballina"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path fill="#19765d" d="M0 13 20 3 40 13 20 23Z"/><path fill="#103e35" d="M7 20 20 27 33 20V28Q20 39 7 28Z"/><path stroke="#19765d" stroke-width="2" d="M38 13V27"/></svg>Scholar<span>Flow</span></a>
+<nav><a href="#bursat">Bursat</a><a href="#procesi">Si funksionon</a><a href="#rreth">Rreth nesh</a><a href="#pyetje">Pyetje</a></nav>
 </header>
-
 <main>
-
-    <section class="hero">
-        <div class="container">
-            <p class="eyebrow">ScholarFlow</p>
-            <h1>Mundësi të reja për të ardhmen tënde.</h1>
-            <p>
-                Platformë për menaxhimin e bursave studentore,
-                aplikimeve dhe vlerësimin transparent.
-            </p>
-            <a class="button" href="#procesi">
-                Zbulo si funksionon
-            </a>
-        </div>
-    </section>
-
-    <section id="procesi" class="container section">
-        <h2>Si funksionon?</h2>
-
-        <div class="cards">
-            <article class="card">
-                <h3>Studentët</h3>
-                <p>
-                    Aplikojnë për bursa dhe përcjellin
-                    statusin e aplikimeve.
-                </p>
-            </article>
-
-            <article class="card">
-                <h3>Administratori</h3>
-                <p>
-                    Menaxhon bursat, kriteret dhe
-                    publikimin e rezultateve.
-                </p>
-            </article>
-
-            <article class="card">
-                <h3>Komisioni</h3>
-                <p>
-                    Shqyrton aplikimet dhe vlerëson
-                    kandidatët sipas kritereve.
-                </p>
-            </article>
-        </div>
-    </section>
-
+<section class="hero"><div class="wrap">
+<small>Bursa studentore</small>
+<h1>Ëndrrat e tua.<br><em>Mundësi reale.</em></h1>
+<p>Gjej bursën që të përshtatet. Kontrollo kriteret, përgatit dokumentet dhe ndiq aplikimin tënd në një vend.</p>
+<a class="button" href="#bursat">Eksploro bursat &nbsp; ↘</a>
+<a class="secondary" href="#procesi">Si funksionon?</a>
+</div></section>
+<section id="bursat" class="wrap">
+<form role="search">
+<label for="query">Kërko bursë</label>
+<input id="query" type="search" placeholder="Shkruaj titullin ose një fjalë kyçe">
+<select id="category" aria-label="Kategoria"><option value="">Të gjitha kategoritë</option></select>
+<button class="button">Kërko &nbsp; →</button>
+</form>
+<div class="heading"><div><small>Konkurset</small><h2>Bursat aktive</h2></div><button type="button" id="reset">Pastro filtrat</button></div>
+<p id="count" role="status"></p>
+<div class="cards">
+<article th:each="s : ${scholarships}" th:attr="data-id=${s.id}">
+<div class="tag" th:text="${s.category}"></div>
+<h3 th:text="${s.title}"></h3>
+<strong th:text="|${#numbers.formatDecimal(s.amount,1,'POINT',2,'COMMA')} €|"></strong>
+<p>Afati i aplikimit<br><time th:datetime="${s.deadline}" th:text="${s.deadline}"></time></p>
+<details><summary>Shiko detajet</summary><p th:text="${s.description}"></p><p th:text="|Numri i përfituesve: ${s.quota}|"></p></details>
+</article>
+</div>
+<div id="empty">Për momentin nuk ka konkurse të hapura. Kontrollo sërish kur të publikohet konkursi i radhës.</div>
+</section>
+<section id="procesi"><div class="wrap">
+<small>Si funksionon?</small><h2>Nga profili te rezultati</h2>
+<div class="steps">
+<div><b>01</b><h3>Krijo profilin</h3><p>Plotëso të dhënat personale, fakultetin dhe programin e studimit.</p></div>
+<div><b>02</b><h3>Apliko për bursë</h3><p>Lexo kriteret e konkursit dhe dorëzo dokumentet para afatit.</p></div>
+<div><b>03</b><h3>Ndiq aplikimin</h3><p>Kontrollo statusin dhe shiko rezultatin kur të publikohet.</p></div>
+</div></div></section>
+<section class="wrap info" id="rreth"><div><small>Rreth nesh</small><h2>ScholarFlow</h2><p>ScholarFlow u mundëson studentëve të ndjekin konkurset për bursa, ndërsa komisionit të shqyrtojë aplikimet sipas kritereve të secilit konkurs.</p></div>
+<div id="pyetje"><small>Pyetje të shpeshta</small>
+<details><summary>A mund të aplikoj dy herë për të njëjtën bursë?</summary><p>Lejohet vetëm një aplikim për student për secilën bursë.</p></details>
+<details><summary>Kur mbyllet konkursi?</summary><p>Në datën dhe orën e treguar në kartelën e bursës, sipas orës lokale të Kosovës.</p></details>
+<details><summary>Kur mund t’i shoh rezultatet?</summary><p>Pas përfundimit të vlerësimit dhe publikimit nga administratori.</p></details>
+</div></section>
 </main>
-
-<footer>
-    <div class="container">
-        ScholarFlow &copy; 2026
-    </div>
-</footer>
-
-</body>
-</html>
+<footer><div class="wrap">© 2026 ScholarFlow <a href="#ballina">Kthehu lart ↑</a></div></footer>
+<script>
+const form=document.querySelector('form'), query=document.querySelector('#query'),
+category=document.querySelector('#category'), empty=document.querySelector('#empty'),
+cards=[...document.querySelectorAll('article[data-id]')];
+const categories=new Set();
+for(const card of cards){
+  categories.add(card.querySelector('.tag').textContent);
+  const date=card.querySelector('time');
+  date.textContent=new Intl.DateTimeFormat('sq-AL',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Belgrade'}).format(new Date(date.dateTime));
+}
+for(const name of categories) category.add(new Option(name,name));
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function filter(){
+  let n=0;
+  for(const card of cards){
+    const match=!category.value||category.value===card.querySelector('.tag').textContent;
+    card.hidden=!match||!normalize(card.textContent).includes(normalize(query.value.trim()));
+    if(!card.hidden)n++;
+  }
+  if(cards.length) empty.textContent='Nuk u gjet asnjë bursë. Provo një fjalë tjetër ose pastro filtrat.';
+  empty.hidden=n>0;
+  document.querySelector('#count').textContent=n?'Bursa të gjetura · '+n:'';
+}
+form.onsubmit=e=>{e.preventDefault();filter();document.querySelector('#bursat').scrollIntoView()};
+query.oninput=category.onchange=filter;
+document.querySelector('#reset').onclick=()=>{form.reset();filter();query.focus()};
+filter();
+</script>
+</body></html>
