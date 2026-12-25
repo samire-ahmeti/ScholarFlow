@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScholarFlow · Krijo llogarinë</title>
+<link rel="stylesheet" href="../static/css/main.css" th:href="@{/css/main.css}">
+<link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+<main class="access">
+<aside><p>Ëndrrat e tua.<br><em>Mundësi reale.</em></p></aside>
+<section><a class="brand" th:href="@{/}"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path fill="#19765d" d="M0 13 20 3 40 13 20 23Z"/><path fill="#103e35" d="M7 20 20 27 33 20V28Q20 39 7 28Z"/><path stroke="#19765d" stroke-width="2" d="M38 13V27"/></svg>Scholar<span>Flow</span></a><h1>Krijo llogarinë</h1><p>Regjistrimi është për studentët.</p><p class="bad" role="alert" th:if="${problem}" th:text="${problem}"></p>
+<form method="post" th:action="@{/register}">
+<label>Emri dhe mbiemri<input required name="fullName" autocomplete="name" minlength="2" maxlength="120" th:value="${nameValue}"></label><label>Emaili<input type="email" name="email" autocomplete="username" required maxlength="255" th:value="${emailValue}"></label>
+<label>Fjalëkalimi<input type="password" name="password" required autocomplete="new-password" minlength="12" maxlength="72"></label><span>Të paktën 12 karaktere, deri në 72 bajtë.</span>
+<label>Përsërit fjalëkalimin<input type="password" name="confirmation" autocomplete="new-password" required></label><label class="reveal"><input type="checkbox" id="show"> Shfaq fjalëkalimin</label>
+<button class="button">Regjistrohu →</button></form>
+<script>
+document.querySelector('#show').onchange=function(){
+ for (const name of ['password','confirmation']){
+ const field=document.getElementsByName(name)[0];
+ if(field) field.type=this.checked?'text':'password';
+ }
+};
+</script><p>Ke llogari? <a th:href="@{/login}">Kyçu</a></p><a th:href="@{/}">← Ballina</a></section></main></body></html>
