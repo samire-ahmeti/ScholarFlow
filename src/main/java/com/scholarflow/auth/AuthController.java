@@ -52,9 +52,14 @@ public class AuthController {
     }
 
     @GetMapping("/student/panel")
-    String student(Model model) { return panel(model, "Studenti"); }
+    String student(Model model) {
+        return "redirect:/student/profile";
+    }
+
     @GetMapping("/admin/panel")
-    String admin(Model model) { return panel(model, "Administratori"); }
+    String admin(Model model) {
+        return "redirect:/admin/scholarships";
+    }
     @GetMapping("/committee/panel")
     String committee(Model model) { return panel(model, "Komisioni"); }
     private String panel(Model model, String role) {
