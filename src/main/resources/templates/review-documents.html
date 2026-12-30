@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dokumentet e aplikimit · ScholarFlow</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f0;color:#103e35;font:15px/1.5 system-ui,sans-serif}
+nav,main{width:min(1140px,92%);margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:18px 0}
+a{color:#12644e;font-weight:600;text-underline-offset:4px}
+.brand{font:bold 26px Georgia;color:#103e35;text-decoration:none}
+.brand span{color:#19765d}
+header{background:radial-gradient(ellipse at top right,#22674e,transparent 64%),#103e35;color:white;border-radius:22px;padding:clamp(22px,4vw,44px);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-35px;top:-180px;width:340px;height:340px;border:1px solid #bfe7ce42;border-radius:50%;box-shadow:0 0 0 30px #bfe7ce0c,0 0 0 62px #bfe7ce0a,0 0 0 94px #bfe7ce09;pointer-events:none}
+small{font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase;color:#19765d}
+header small,header p{color:#ceebdb}
+h1,h2,h3{font:normal 29px Georgia;margin:8px 0 16px;overflow-wrap:anywhere}
+h1{font-size:clamp(34px,5vw,52px);margin-bottom:4px}
+h3{font-size:23px;margin-bottom:8px}
+p{margin:6px 0 14px;overflow-wrap:anywhere}
+header p{margin-bottom:0}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;align-items:start;margin:22px 0 55px}
+section{background:white;padding:clamp(18px,2.3vw,30px);border:1px solid #e1e8de;border-radius:19px;box-shadow:0 6px 24px #103e3505;margin-bottom:18px;min-width:0}
+article{border-top:1px solid #e0e8e2;padding:18px 0;overflow-wrap:anywhere}
+article:last-child{padding-bottom:0}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:13px}
+input,textarea{display:block;width:100%;min-width:0;margin-top:5px;border:1px solid #becfc6;border-radius:9px;font:normal 16px system-ui;color:#103e35;padding:10px;background:#fcfdfa}
+input:focus,textarea:focus{outline:2px solid #19765d}
+button{border:0;border-radius:9px;background:#103e35;color:white;font:600 14px system-ui;padding:12px 18px;cursor:pointer}
+button:hover{background:#19765d;color:white}
+button:disabled{opacity:.6;cursor:default}
+.light,b,.notice{background:#e1f2e7;color:#10513d}
+b{padding:5px 10px;border-radius:14px;font-size:13px}
+.notice{padding:14px 20px;border-radius:12px;margin-top:16px}
+.danger{background:#fff0eb;color:#913327}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair>*{min-width:0}
+.muted{color:#526860;font-size:14px}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+li{margin-bottom:8px}
+li form{display:inline}
+li button{padding:5px 8px}
+@media(max-width:800px){.layout{display:flex;flex-direction:column;gap:0}.layout>*{width:100%}.brand{font-size:22px}}
+
+
+main{max-width:960px}header{margin-bottom:22px;padding:32px}header>*{position:relative;z-index:1}
+h1{font-size:clamp(30px,5vw,44px)}header:after{pointer-events:none}
+select{display:block;background:#f8fbf8;border:1px solid #becfc6;border-radius:9px;color:#103e35;padding:12px;width:100%;font-size:16px}
+form.row{align-items:end}form.row label{flex:1;min-width:min(100%,220px);margin:0}
+section{overflow-wrap:anywhere}section form{margin-top:14px}button:disabled{opacity:.55}
+.notice{margin:14px 0}input[type=file]{font-size:14px}
+.score{display:grid;grid-template-columns:1fr minmax(95px,25%);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #e5ece7}
+.score input{margin:0}output{font:bold 22px Georgia}
+</style></head><body>
+<nav><a class="brand" th:href="@{/}">Scholar<span>Flow</span></a>
+<div class="row"><a th:href="@{/panel}">Paneli im</a>
+<form method="post" th:action="@{/logout}"><button class="light">Dil nga llogaria</button></form></div></nav>
+<main><header><small>Komisioni</small><h1>Dokumentet e aplikimit</h1></header>
+<div class="notice" role="status" th:if="${notice}" th:text="${notice}"></div>
+
+<section><a th:href="@{/committee/reviews}">← Kthehu te vlerësimet</a>
+<p th:if="${files.isEmpty()}">Nuk ka dokumente të disponueshme për ty.</p>
+<article class="row" th:each="f : ${files}">
+<strong th:text="${f.original_name}"></strong>
+<a th:href="@{/committee/documents/download(id=${f.id})}">Shkarko PDF</a></article></section>
+
+</main></body></html>
