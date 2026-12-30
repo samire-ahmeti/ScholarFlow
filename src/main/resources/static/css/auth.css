@@ -1,0 +1,18 @@
+.access{display:grid;grid-template-columns:46% 54%;min-height:100vh}
+.access aside{background:linear-gradient(0deg,#062f29ed,transparent 70%),url('../images/campus.png') 85% center/cover;display:flex;align-items:end;padding:9%}
+.access aside p{font:clamp(40px,4vw,78px)/1.08 Georgia;color:white;margin:0}
+.access section{width:min(420px,86%);margin:auto;padding:36px 0}
+.access .brand{justify-content:start;margin-bottom:36px}
+.access h1{font-size:clamp(36px,4vw,50px)}
+.access h2{font-size:30px}
+.access form{display:grid;gap:15px;margin:22px 0;padding:0;background:none;box-shadow:none}
+.access label{font-size:14px}
+.access input:not([type=checkbox]){display:block;width:100%;padding:12px;border:1px solid #91aca2;border-radius:8px;margin-top:5px;font:16px system-ui}
+.access .reveal{display:flex;align-items:center;gap:6px;font-weight:400}
+.access input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}
+.access form span{font-size:13px}
+.access a:not(.brand){text-decoration:underline;text-underline-offset:4px}
+.bad,.ok{padding:12px 15px;border-radius:8px}
+.bad{background:#fce6df;color:#822e21}
+.ok{background:#d9f2e5}
+@media(max-width:760px){.access{display:block}.access aside{display:none}.access section{padding-top:26px}}
