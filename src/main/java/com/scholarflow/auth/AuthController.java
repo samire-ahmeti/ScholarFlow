@@ -61,7 +61,7 @@ public class AuthController {
         return "redirect:/admin/scholarships";
     }
     @GetMapping("/committee/panel")
-    String committee(Model model) { return panel(model, "Komisioni"); }
+    String committee(Model model) { return "redirect:/committee/reviews"; }
     private String panel(Model model, String role) {
         model.addAttribute("roleTitle", role);
         return "account";
